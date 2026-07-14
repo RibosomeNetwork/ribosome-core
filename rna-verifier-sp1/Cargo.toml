@@ -1,0 +1,42 @@
+[package]
+name        = "rna-verifier-sp1"
+version     = "0.1.0"
+edition     = "2021"
+license     = "GPL-3.0-only"
+description = "SP1 zkVM target for the RIBO RNA verifier program"
+
+[dependencies]
+# SP1 SDK + zkVM guest. Uncomment when integrating against a real SP1 install.
+# sp1-zkvm = "1.0"
+# sp1-sdk  = "1.0"
+
+# The RIBO RNA verifier algorithm. We compile it into the SP1 guest so the proof
+# certifies execution of the *exact* native algorithm.
+pallet-rna-verifier = { path = "../pallets/rna-verifier", default-features = false }
+ribo-primitives     = { path = "../primitives", default-features = false }
+
+# Minimal no_std support.
+sp-std = { version = "14.0.0", default-features = false }
+
+[features]
+default = ["std"]
+std = [
+    "pallet-rna-verifier/std",
+    "ribo-primitives/std",
+    "sp-std/std",
+]
+
+# Enable this feature when compiling for SP1's RISC-V target.
+sp1 = []
+
+[[bin]]
+name = "rna-verifier-sp1"
+path = "src/main.rs"
+
+# Profile for the RISC-V target.
+[profile.riscv32im]
+inherits = "release"
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"

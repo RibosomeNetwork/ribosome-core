@@ -1,0 +1,52 @@
+[package]
+name        = "ribo-primitives"
+version     = { workspace = true }
+authors     = { workspace = true }
+edition     = { workspace = true }
+license     = { workspace = true }
+homepage    = { workspace = true }
+repository  = { workspace = true }
+description = "Shared primitives for the RIBO blockchain (BC-UPoW)"
+
+[package.metadata.docs.rs]
+targets = ["x86_64-unknown-linux-gnu", "wasm32-unknown-unknown"]
+
+[dependencies]
+codec          = { workspace = true, features = ["derive", "max-encoded-len"] }
+scale-info     = { workspace = true, features = ["derive"] }
+sp-core        = { workspace = true }
+sp-std         = { workspace = true }
+sp-runtime     = { workspace = true }
+sp-application-crypto = { workspace = true }
+sha2           = { workspace = true }
+tiny-keccak    = { workspace = true, features = ["keccak"] }
+num-bigint     = { workspace = true, optional = true }
+num-traits     = { workspace = true, optional = true }
+
+[features]
+default = ["std"]
+std = [
+    "codec/std",
+    "scale-info/std",
+    "sp-core/std",
+    "sp-std/std",
+    "sp-runtime/std",
+    "sp-application-crypto/std",
+    "sha2/std",
+    "tiny-keccak/std",
+]
+runtime-benchmarks = []
+try-runtime = []
+
+# Real zkVM verifiers. When enabled, the corresponding `ZkVerifier` impl is compiled in
+# and `ZkVerifierImpl::Sp1` / `RiscZero` / `Jolt` become usable. Each feature pulls in
+# the zkVM's native verifier crate, which is heavy and not wasm-compatible — so these
+# are intended for the *client* (full node) only, not the runtime.
+sp1-verifier = []
+risc0-verifier = []
+jolt-verifier = []
+
+# Real Pietrzak VDF (RSA group). When enabled, the dev chain uses a real
+# `evaluate_vdf` / `verify_vdf` implementation backed by `num-bigint`. The default
+# (no feature) uses a sha256-chain stand-in.
+real-vdf = ["dep:num-bigint", "dep:num-traits"]

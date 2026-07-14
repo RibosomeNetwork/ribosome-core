@@ -1,0 +1,49 @@
+{
+  "name": "RIBO Testnet",
+  "id": "testnet",
+  "chainType": "Live",
+  "bootNodes": [],
+  "telemetryEndpoints": null,
+  "protocolId": "ribo",
+  "properties": {
+    "ss58Format": 42,
+    "tokenSymbol": "RIBO",
+    "tokenDecimals": 12
+  },
+  "consensusEngine": null,
+  "genesis": {
+    "runtimeGenesis": {
+      "config": {
+        "balances": {
+          "balances": [
+            ["5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY", 1152921504606846976]
+          ]
+        },
+        "sudo": {
+          "key": "5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY"
+        },
+        "council": {
+          "members": ["5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY"],
+          "phantom": null
+        },
+        "ribo": {
+          "discount_params": {
+            "max_discount_bps": 0,
+            "alpha_bps": 15,
+            "k_sat": 10000,
+            "key_contribution_bps": 100
+          },
+          "program_id": "0x0000000000000000000000000000000000000000000000000000000000000001",
+          "initial_beacon": {
+            "epoch": 0,
+            "value": "0x0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "zk_verifier_kind": "Mock"
+        },
+        "vdfFloor": {
+          "initial_difficulty_bits": 22
+        }
+      }
+    }
+  }
+}

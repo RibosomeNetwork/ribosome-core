@@ -1,0 +1,79 @@
+# RIBO local 2-node testnet via docker-compose.
+#
+# Brings up two `ribo-node` instances (alice + bob) connected to each other via
+# libp2p. Alice is the sudo + initial authority; Bob is a second authority.
+#
+# Usage:
+#   docker-compose up -d
+#   docker-compose logs -f alice
+#   docker-compose down  # stop
+#
+# Connect polkadot.js to ws://127.0.0.1:9944 (Alice) or ws://127.0.0.1:9945 (Bob).
+
+version: "3.8"
+
+services:
+  alice:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: ribo-alice
+    command:
+      - --chain=local
+      - --alice
+      - --node-key=0000000000000000000000000000000000000000000000000000000000000001
+      - --validator
+      - --ws-external
+      - --rpc-external
+      - --rpc-cors=all
+      - --ws-port=9944
+      - --rpc-port=9933
+      - --port=30333
+      - --base-path=/data
+      - --ribo-consensus=aura
+    volumes:
+      - alice-data:/data
+    ports:
+      - "30333:30333"
+      - "9933:9933"
+      - "9944:9944"
+    networks:
+      - ribo-net
+
+  bob:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: ribo-bob
+    depends_on:
+      - alice
+    command:
+      - --chain=local
+      - --bob
+      - --node-key=0000000000000000000000000000000000000000000000000000000000000002
+      - --validator
+      - --ws-external
+      - --rpc-external
+      - --rpc-cors=all
+      - --ws-port=9945
+      - --rpc-port=9934
+      - --port=30334
+      - --base-path=/data
+      - --bootnodes=/dns/alice/tcp/30333/p2p/12D3KooWEyoppNCUx8Yx66oV9fJnriXwCcXwDDUA2kj6vnc6icDE
+      - --ribo-consensus=aura
+    volumes:
+      - bob-data:/data
+    ports:
+      - "30334:30334"
+      - "9934:9934"
+      - "9945:9945"
+    networks:
+      - ribo-net
+
+volumes:
+  alice-data:
+  bob-data:
+
+networks:
+  ribo-net:
+    driver: bridge

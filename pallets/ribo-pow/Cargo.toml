@@ -1,0 +1,40 @@
+[package]
+name        = "pallet-ribo-pow"
+version     = { workspace = true }
+authors     = { workspace = true }
+edition     = { workspace = true }
+license     = { workspace = true }
+homepage    = { workspace = true }
+repository  = { workspace = true }
+description = "RIBO PoW + VDF consensus integration with bounded-discount block cost"
+
+[package.metadata.docs.rs]
+targets = ["x86_64-unknown-linux-gnu"]
+
+[dependencies]
+codec           = { workspace = true, features = ["derive", "max-encoded-len"] }
+scale-info      = { workspace = true, features = ["derive"] }
+sha2            = { workspace = true }
+tiny-keccak     = { workspace = true, features = ["keccak"] }
+sp-std          = { workspace = true }
+sp-runtime      = { workspace = true }
+sp-core         = { workspace = true }
+sp-consensus-pow = { workspace = true }
+frame-support   = { workspace = true }
+frame-system    = { workspace = true }
+ribo-primitives = { path = "../../primitives", default-features = false }
+pallet-ribo     = { path = "../ribo", default-features = false }
+pallet-vdf-floor = { path = "../vdf-floor", default-features = false }
+
+[features]
+default = ["std"]
+std = [
+    "codec/std", "scale-info/std", "sha2/std", "tiny-keccak/std",
+    "sp-std/std", "sp-runtime/std", "sp-core/std", "sp-consensus-pow/std",
+    "frame-support/std", "frame-system/std",
+    "ribo-primitives/std",
+    "pallet-ribo/std",
+    "pallet-vdf-floor/std",
+]
+runtime-benchmarks = ["frame-system/runtime-benchmarks"]
+try-runtime = ["frame-support/try-runtime", "frame-system/try-runtime"]

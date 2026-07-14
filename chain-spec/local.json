@@ -1,0 +1,55 @@
+{
+  "name": "RIBO Local Testnet",
+  "id": "local",
+  "chainType": "Live",
+  "bootNodes": [
+    "/dns/alice/tcp/30333/p2p/12D3KooWEyoppNCUx8Yx66oV9fJnriXwCcXwDDUA2kj6vnc6icDE",
+    "/dns/bob/tcp/30334/p2p/12D3KooWJtPp1nqDRy4t6kR3FshKjM8sZVzqJ6t5c8jWq2vHxYz"
+  ],
+  "telemetryEndpoints": null,
+  "protocolId": "ribo",
+  "properties": {
+    "ss58Format": 42,
+    "tokenSymbol": "RIBO",
+    "tokenDecimals": 12
+  },
+  "consensusEngine": null,
+  "genesis": {
+    "runtimeGenesis": {
+      "config": {
+        "balances": {
+          "balances": [
+            ["5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY", 1152921504606846976],
+            ["5FHneW46xGXgs5mUiveU4sbTyGBzmstUspZC92UhjJM694ty", 1152921504606846976],
+            ["5FLSigC9HGRKVhB9FiPr6uDfaswwJMHte4fRqzkp8YCkAjqP", 1152921504606846976],
+            ["5DAAnrj7VHTznn2AWBemMuyBwZWs6FNFjdyVXUeYum3PTXFy", 1152921504606846976]
+          ]
+        },
+        "sudo": {
+          "key": "5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY"
+        },
+        "council": {
+          "members": ["5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY"],
+          "phantom": null
+        },
+        "ribo": {
+          "discount_params": {
+            "max_discount_bps": 0,
+            "alpha_bps": 15,
+            "k_sat": 10000,
+            "key_contribution_bps": 100
+          },
+          "program_id": "0x0000000000000000000000000000000000000000000000000000000000000001",
+          "initial_beacon": {
+            "epoch": 0,
+            "value": "0x0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "zk_verifier_kind": "Mock"
+        },
+        "vdfFloor": {
+          "initial_difficulty_bits": 22
+        }
+      }
+    }
+  }
+}
